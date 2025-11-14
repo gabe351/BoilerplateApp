@@ -1,10 +1,3 @@
-//
-//  BoilerplateAppUITests.swift
-//  BoilerplateAppUITests
-//
-//  Created by Gabriel Rosa on 18/10/25.
-//
-
 import XCTest
 
 final class BoilerplateAppUITests: XCTestCase {

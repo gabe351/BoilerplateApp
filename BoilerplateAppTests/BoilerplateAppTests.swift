@@ -1,10 +1,3 @@
-//
-//  BoilerplateAppTests.swift
-//  BoilerplateAppTests
-//
-//  Created by Gabriel Rosa on 18/10/25.
-//
-
 import Testing
 @testable import BoilerplateApp
 
