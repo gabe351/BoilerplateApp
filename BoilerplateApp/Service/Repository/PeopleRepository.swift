@@ -1,8 +1,8 @@
 import Foundation
 
 final class PeopleRepositoryImpl: PeopleRepository {
-    private let networkManager: NetworkManager
-    init(networkManager: NetworkManager = NetworkManager()) {
+    private let networkManager: NetworkManaging
+    init(networkManager: NetworkManaging = NetworkManager()) {
         self.networkManager = networkManager
     }
 

@@ -7,7 +7,35 @@ enum NetworkError: Error {
     case unknown(Error)
 }
 
-struct NetworkManager {
+protocol NetworkManaging {
+    func request<T: Decodable>(
+        requestURL baseURL: URL?,
+        _ path: EndpointPath,
+        method: HTTPMethod,
+        body: Encodable?,
+        headers: [String: String]?
+    ) async throws -> T
+}
+
+extension NetworkManaging {
+    func request<T: Decodable>(
+        requestURL baseURL: URL? = URL(string: "https://swapi.dev/api/"),
+        _ path: EndpointPath,
+        method: HTTPMethod = .get,
+        body: Encodable? = nil,
+        headers: [String: String]? = nil
+    ) async throws -> T {
+        try await request(
+            requestURL: baseURL,
+            path,
+            method: method,
+            body: body,
+            headers: headers
+        )
+    }
+}
+
+final class NetworkManager: NetworkManaging {
     func request<T: Decodable>(
         requestURL baseURL: URL? = URL(string: "https://swapi.dev/api/"),
         _ path: EndpointPath,
